@@ -80,6 +80,16 @@
             font-weight: 700; text-decoration: none; width: 100%; cursor: pointer; transition: all 0.2s ease;
         }
         .btn-primary:hover { background: #00564F; transform: translateY(-2px); }
+        .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: white; color: var(--emerald-base);
+    border: 2px solid var(--emerald-base);
+    padding: 12px 24px; border-radius: 16px; font-size: 14px;
+    font-weight: 700; text-decoration: none; width: 100%;
+    cursor: pointer; transition: all 0.2s ease; margin-top: 12px;
+}
+.btn-secondary:hover { background: rgba(0, 109, 101, 0.06); transform: translateY(-2px); }
+
         .support-box { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(100, 116, 139, 0.15); font-size: 13px; color: var(--text-muted); line-height: 1.55; }
         .support-box a { color: var(--emerald-base); font-weight: 700; text-decoration: none; }
         .footer-links { margin-top: 20px; z-index: 10; display: flex; gap: 20px; font-size: 13px; }
@@ -105,7 +115,9 @@
         <div class="description" id="desc-label">
             Deine Kreation, Bestellung oder dein Katalog wird direkt an die App übergeben. Bitte bestätige die Weiterleitung, falls dein Browser danach fragt.
         </div>
-        <a href="#" id="manual-btn" class="btn-primary" style="display: none;">In Drōply öffnen</a>
+               <a href="#" id="manual-btn" class="btn-primary" style="display: none;">In Drōply öffnen</a>
+        <a href="DEIN_APP_STORE_LINK" id="store-btn" class="btn-secondary" style="display: none;">Noch keine App? Im App Store laden</a>
+
     </div>
 
     <div class="card" id="landing-card" style="display: none;">
@@ -120,7 +132,9 @@
             <li data-i18n="feat2"><strong>Kreationen & Bestellungen teilen:</strong> Teile eigene Ölmischungen oder geplante Bestelllisten per Direktlink mit Freunden und deinem Team.</li>
             <li data-i18n="feat3"><strong>100 % Lokal & Ohne Account:</strong> Deine Daten bleiben privat auf deinem Gerät – ganz ohne Registrierung.</li>
         </ul>
+               <a href="https://apps.apple.com/de/app/drōply-business-companion/id6827634279" class="btn-primary">Kostenlos im App Store laden</a>
         <div class="support-box" id="support">
+
             <strong data-i18n="supportTitle">Hilfe & Support</strong><br>
             <span data-i18n="supportText">Du hast Fragen zur App, zu Drōply Pro oder möchtest Feedback geben? Schreib uns jederzeit an:</span><br>
             <a href="mailto:feedback.droply@gmail.com">feedback.droply@gmail.com</a>
@@ -187,6 +201,7 @@
             const descLabel = document.getElementById('desc-label');
             const loader = document.getElementById('loader');
             const manualBtn = document.getElementById('manual-btn');
+            const storeBtn = document.getElementById('store-btn');
 
             const nativeAppUrl = textData
                 ? `droply://Startseite?d=${encodeURIComponent(textData)}`
@@ -198,9 +213,11 @@
             setTimeout(() => {
                 statusLabel.innerText = "Bereit zum Import in Drōply";
                 loader.style.display = "none";
-                descLabel.innerText = "Sollte die automatische Weiterleitung blockiert worden sein, tippe bitte auf den Button unten.";
+                descLabel.innerText = "App schon installiert? Tippe auf Öffnen. Falls nicht, lade dir Drōply kostenlos im App Store herunter.";
                 manualBtn.style.display = "inline-flex";
+                storeBtn.style.display = "inline-flex";
             }, 2000);
+
         } else {
             landingCard.style.display = "block";
         }
