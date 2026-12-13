@@ -17,117 +17,77 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Playfair+Display:wght@800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-        :root {
-            --bg-start: #F8FAFC;
-            --bg-end: #EEF2F6;
-            --emerald-base: #006D65;
-            --emerald-dark: #002E2A;
-            --gold-accent: #C5A028;
-            --text-dark: #1E293B;
-            --text-muted: #64748B;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow-x: hidden;
-            position: relative;
-        }
-        /* App-Vibe: Weiche Bokeh-Lichtringe & Smaragd-Welle */
-        .bokeh-ring {
-            position: fixed; top: -80px; right: -80px; width: 320px; height: 320px;
-            border-radius: 50%; border: 1.5px solid rgba(0, 109, 101, 0.12);
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
-            z-index: 1; pointer-events: none;
-        }
-        .bokeh-glow {
-            position: fixed; top: 18%; left: -60px; width: 220px; height: 220px;
-            border-radius: 50%; background: rgba(0, 109, 101, 0.08);
-            filter: blur(45px); z-index: 1; pointer-events: none;
-        }
-        .wave-bg {
-            position: fixed; bottom: 0; left: 0; width: 100%; height: 42%;
-            background: linear-gradient(180deg, rgba(0, 109, 101, 0.92) 0%, var(--emerald-dark) 100%);
-            clip-path: ellipse(85% 55% at 50% 100%); z-index: 1; pointer-events: none;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px); border: 1.5px solid rgba(197, 160, 40, 0.35);
-            border-radius: 30px; padding: 38px 30px; width: 100%; max-width: 460px;
-            text-align: center; box-shadow: 0 24px 48px rgba(0, 46, 42, 0.12);
-            z-index: 10; animation: floatIn 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .badge {
-            display: inline-block; background: rgba(197, 160, 40, 0.14);
-            color: #9A7B16; border: 1px solid rgba(197, 160, 40, 0.35);
-            font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
-            padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-        }
-        .app-icon {
-            width: 82px; height: 82px; border-radius: 22px; margin: 0 auto 14px auto;
-            display: block; box-shadow: 0 12px 24px rgba(0, 109, 101, 0.18); object-fit: cover;
-        }
-        .logo {
-            font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 800;
-            color: var(--emerald-base); margin-bottom: 6px;
-        }
-        .recipient-title {
-            font-size: 20px; font-weight: 800; color: var(--text-dark);
-            margin-bottom: 16px; line-height: 1.3;
-        }
-        .message-box {
-            background: #F8FAFC; border: 1px solid rgba(0, 109, 101, 0.12);
-            border-radius: 18px; padding: 18px; margin-bottom: 24px;
-            font-size: 14.5px; color: var(--text-dark); line-height: 1.6;
-            font-weight: 500; text-align: center;
-        }
-        .sender-sign {
-            display: block; margin-top: 10px; font-weight: 700;
-            color: var(--emerald-base); font-size: 13.5px;
-        }
-        .btn-redeem {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background: linear-gradient(135deg, var(--emerald-base), var(--emerald-dark));
-            color: white; border: none; padding: 16px 24px; border-radius: 16px;
-            font-size: 16px; font-weight: 700; text-decoration: none; width: 100%;
-            cursor: pointer; box-shadow: 0 10px 24px rgba(0, 109, 101, 0.28);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .btn-redeem:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0, 109, 101, 0.36); }
-        .hint {
-            font-size: 12px; color: var(--text-muted); margin-top: 16px; line-height: 1.5;
-        }
-        .manual-toggle {
-            display: inline-block; margin-top: 12px; font-size: 11.5px; font-weight: 600;
-            color: var(--text-muted); text-decoration: underline; cursor: pointer;
-            background: none; border: none;
-        }
-        .manual-code-box {
-            display: none; margin-top: 10px; padding: 8px 12px; border-radius: 10px;
-            background: #F1F5F9; font-size: 13px; font-weight: 700; color: var(--emerald-dark);
-        }
-        .footer-links { margin-top: 22px; z-index: 10; display: flex; gap: 20px; font-size: 13px; }
-        .footer-links a { color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 600; }
-        @keyframes floatIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    </style>
+    :root {
+        --emerald-dark: #06463B;
+        --emerald-mid: #3C7A6E;
+        --sage-light: #8BB5AC;
+        --sage-pale: #BCD4CE;
+        --gold-border: #C59B38;
+        --card-bg: #FCFDFC;
+        --text-dark: #1E293B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 16px 24px 16px;
+        background: repeating-linear-gradient(
+            90deg,
+            var(--emerald-dark) 0px, var(--emerald-dark) 48px,
+            var(--sage-light) 48px, var(--sage-light) 96px,
+            var(--sage-pale) 96px, var(--sage-pale) 144px,
+            var(--emerald-mid) 144px, var(--emerald-mid) 192px
+        );
+        color: var(--text-dark);
+    }
+    .tag-wrapper { position: relative; width: 100%; max-width: 420px; margin-top: 24px; }
+    .ribbon-svg { position: absolute; top: -54px; left: 50%; transform: translateX(-50%); width: 130px; height: 75px; z-index: 20; pointer-events: none; }
+    .tag-ear { width: 150px; height: 36px; background: var(--card-bg); border: 2px solid var(--gold-border); border-bottom: none; border-radius: 22px 22px 0 0; margin: 0 auto -2px auto; position: relative; z-index: 12; }
+    .card { background: var(--card-bg); border: 2px solid var(--gold-border); border-radius: 24px; padding: 36px 26px 32px 26px; text-align: center; box-shadow: 0 20px 40px rgba(0, 30, 25, 0.25); position: relative; z-index: 10; }
+    .occasion-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 24px; line-height: 1.2; }
+    .icon-row { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 22px; }
+    .sparkle { width: 34px; height: 34px; fill: var(--emerald-dark); }
+    .app-icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 22px rgba(6, 70, 59, 0.2); object-fit: cover; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 8px; }
+    .recipient-title { font-size: 13.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--emerald-dark); margin-bottom: 22px; line-height: 1.4; }
+    .message-box { background: #F4F8F7; border: 1.5px solid #9EBAB3; border-radius: 14px; padding: 16px 18px; margin-bottom: 24px; font-size: 14px; color: #1A3A34; line-height: 1.55; font-weight: 500; }
+    .sender-sign { display: block; margin-top: 10px; font-weight: 700; color: var(--emerald-dark); font-size: 13.5px; }
+    .btn-redeem { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--emerald-dark); color: #FFFFFF; border: none; padding: 15px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; text-decoration: none; width: 100%; cursor: pointer; }
+    .hint { font-size: 12.5px; color: #2B4C46; margin-top: 18px; line-height: 1.5; }
+    .manual-toggle { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--emerald-dark); text-decoration: underline; cursor: pointer; background: none; border: none; }
+    .manual-code-box { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #E8F1EF; border: 1px dashed var(--emerald-dark); font-size: 14px; font-weight: 700; color: var(--emerald-dark); letter-spacing: 1px; }
+    .footer-links { margin-top: 22px; display: flex; gap: 18px; font-size: 12.5px; background: rgba(6, 70, 59, 0.85); padding: 8px 18px; border-radius: 999px; }
+    .footer-links a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+</style>
+
 </head>
 <body>
-    <div class="bokeh-ring"></div>
-    <div class="bokeh-glow"></div>
-    <div class="wave-bg"></div>
+    <div class="tag-wrapper">
+    <svg class="ribbon-svg" viewBox="0 0 130 75" fill="none" xmlns="http://w3.org">
+        <circle cx="65" cy="54" r="14" fill="#8BB5AC" stroke="#C59B38" stroke-width="2.5"/>
+        <path d="M65 40 C42 15, 22 25, 36 42 C46 50, 58 44, 65 40 Z" stroke="#C59B38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M65 40 C88 15, 108 25, 94 42 C84 50, 72 44, 65 40 Z" stroke="#C59B38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M63 41 C54 50, 44 60, 38 68" stroke="#C59B38" stroke-width="3" stroke-linecap="round"/>
+        <path d="M67 41 C76 50, 86 60, 92 68" stroke="#C59B38" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <div class="tag-ear"></div>
 
     <div class="card">
-        <div class="badge" id="occasion-badge">✨ Frohe Weihnachten ✨</div>
-        <img src="icon.png" class="app-icon" alt="Drōply Icon" />
+        <h2 class="occasion-title" id="occasion-badge">Frohe Weihnachten!</h2>
+
+        <div class="icon-row">
+            <svg class="sparkle" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+            <img src="icon.png" class="app-icon" alt="Drōply Icon" />
+            <svg class="sparkle" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+        </div>
+
         <div class="logo">Drōply Pro</div>
-        <h1 class="recipient-title" id="greeting-title">Dir wurde Drōply Pro geschenkt!</h1>
+        <h1 class="recipient-title" id="greeting-title">DIR WURDE DRŌPLY PRO GESCHENKT!</h1>
 
         <div class="message-box">
             <span id="custom-msg">Für deinen Alltag mit ätherischen Ölen, Rezepten und Bestellplanungen wurde dir der volle Zugang zu Drōply Pro freigeschaltet. Viel Freude damit!</span>
@@ -135,7 +95,7 @@
         </div>
 
         <a href="https://apple.com" id="redeem-btn" class="btn-redeem">
-            🎁 Jetzt im App Store einlösen
+            🎁 JETZT IM APPSTORE EINLÖSEN!
         </a>
 
         <p class="hint">
@@ -147,12 +107,14 @@
         </button>
         <div class="manual-code-box" id="manual-code-box"></div>
     </div>
+</div>
 
-    <div class="footer-links">
-        <a href="index.html">Startseite</a>
-        <a href="privacy.html">Datenschutz</a>
-        <a href="impressum.html">Impressum</a>
-    </div>
+<div class="footer-links">
+    <a href="index.html">Startseite</a>
+    <a href="privacy.html">Datenschutz</a>
+    <a href="impressum.html">Impressum</a>
+</div>
+
 
     <script>
         const APP_ID = "6827634279";
