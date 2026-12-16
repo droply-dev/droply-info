@@ -195,32 +195,57 @@
         const deeplinkCard = document.getElementById('deeplink-card');
         const landingCard = document.getElementById('landing-card');
 
-        if (textData || catalogUrl) {
-            deeplinkCard.style.display = "block";
-            const statusLabel = document.getElementById('status-label');
-            const descLabel = document.getElementById('desc-label');
-            const loader = document.getElementById('loader');
-            const manualBtn = document.getElementById('manual-btn');
-            const storeBtn = document.getElementById('store-btn');
+       const isAndroid = /Android/i.test(navigator.userAgent);
+const APP_STORE_URL = "https://apple.com";
+// Sobald du deinen Google-Play-Testlink hast, hier eintragen:
+const PLAY_STORE_URL = ""; 
 
-            const nativeAppUrl = textData
-                ? `droply://Startseite?d=${encodeURIComponent(textData)}`
-                : `droply://Startseite?c=${encodeURIComponent(catalogUrl)}`;
+if (textData || catalogUrl) {
+    deeplinkCard.style.display = "block";
+    const statusLabel = document.getElementById('status-label');
+    const descLabel = document.getElementById('desc-label');
+    const loader = document.getElementById('loader');
+    const manualBtn = document.getElementById('manual-btn');
+    const storeBtn = document.getElementById('store-btn');
 
-            manualBtn.href = nativeAppUrl;
-            window.location.href = nativeAppUrl;
+    const queryPart = textData
+        ? `Startseite?d=${encodeURIComponent(textData)}`
+        : `Startseite?c=${encodeURIComponent(catalogUrl)}`;
 
-            setTimeout(() => {
-                statusLabel.innerText = "Bereit zum Import in Drōply";
-                loader.style.display = "none";
-                descLabel.innerText = "App schon installiert? Tippe auf Öffnen. Falls nicht, lade dir Drōply kostenlos im App Store herunter.";
-                manualBtn.style.display = "inline-flex";
+    const nativeAppUrl = `droply://${queryPart}`;
+    // Android Chrome/WhatsApp öffnet intent:// zuverlässiger als droply://
+    const androidIntentUrl = `intent://${queryPart}#Intent;scheme=droply;package=com.leanderfischer.droply;end`;
+
+    const targetUrl = isAndroid ? androidIntentUrl : nativeAppUrl;
+    manualBtn.href = targetUrl;
+    window.location.href = targetUrl;
+
+    setTimeout(() => {
+        statusLabel.innerText = "Bereit zum Import in Drōply";
+        loader.style.display = "none";
+        manualBtn.style.display = "inline-flex";
+
+        if (isAndroid) {
+            if (PLAY_STORE_URL) {
+                descLabel.innerText = "App schon installiert? Tippe auf Öffnen. Falls nicht, lade dir Drōply bei Google Play herunter.";
+                storeBtn.href = PLAY_STORE_URL;
+                storeBtn.innerText = "Noch keine App? Bei Google Play laden";
                 storeBtn.style.display = "inline-flex";
-            }, 2000);
-
+            } else {
+                descLabel.innerText = "App schon installiert? Tippe auf „In Drōply öffnen“.";
+                storeBtn.style.display = "none";
+            }
         } else {
-            landingCard.style.display = "block";
+            descLabel.innerText = "App schon installiert? Tippe auf Öffnen. Falls nicht, lade dir Drōply kostenlos im App Store herunter.";
+            storeBtn.href = APP_STORE_URL;
+            storeBtn.style.display = "inline-flex";
         }
+    }, 2000);
+
+} else {
+    landingCard.style.display = "block";
+}
+
     </script>
 
 </body>
